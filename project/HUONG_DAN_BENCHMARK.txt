@@ -1,0 +1,69 @@
+==========================================
+HUONG DAN CHAY BENCHMARK
+==========================================
+
+MO TA:
+-------
+File benchmark.c so sanh hieu nang giua cac ham:
+- maxValue1 (for loop)
+- maxValue2 (while loop)  
+- maxValue3 (recursion)
+
+Benchmark chay voi mang 1,000,000 phan tu va do thoi gian
+bang clock() tu time.h.
+
+CACH CHAY:
+----------
+CACH 1: Su dung build_benchmark.bat (KHUYEN NGHI)
+  Double-click vao file build_benchmark.bat
+  Hoac chay: build_benchmark.bat
+
+CACH 2: Bien dich thu cong
+  gcc -Wall -Wextra -std=c99 -O2 benchmark.c max_utils1.c max_utils2.c max_utils3.c -o benchmark.exe
+  benchmark.exe
+
+LUU Y QUAN TRONG:
+-----------------
+1. STACK OVERFLOW VOI RECURSION:
+   - Voi mang 1,000,000 phan tu, maxValue3 (recursion) co the
+     gap loi stack overflow vi tao ra 1,000,000 stack frames.
+   
+   - Neu gap loi, co the:
+     a) Tang stack size:
+        editbin /STACK:10000000 benchmark.exe
+        (Can co Visual Studio hoac Windows SDK)
+     
+     b) Giam ARRAY_SIZE trong benchmark.c:
+        #define ARRAY_SIZE 100000  // Thay vi 1000000
+     
+     c) Chuong trinh se tu dong thu voi mang 100K neu gap loi
+
+2. OPTIMIZATION:
+   - Flag -O2 duoc su dung de toi uu hieu nang
+   - Co the bo -O2 neu muon do thoi gian khong toi uu
+
+3. KET QUA:
+   - Chuong trinh chay moi ham 10 lan va lay trung binh
+   - Hien thi thoi gian trung binh va so sanh phan tram
+
+KET QUA MONG DOI:
+-----------------
+- maxValue1 va maxValue2 se co hieu nang tuong tu nhau
+- maxValue3 (recursion) se cham hon do overhead cua function calls
+- Voi mang lon, recursion co the khong chay duoc do stack overflow
+
+GIAI QUYET VAN DE:
+------------------
+1. Loi "stack overflow":
+   -> Giam ARRAY_SIZE trong benchmark.c
+   -> Hoac tang stack size cua chuong trinh
+
+2. Loi bien dich:
+   -> Kiem tra co file max_utils.h, max_utils1.c, max_utils2.c, max_utils3.c
+   -> Kiem tra GCC da cai dat
+
+3. Ket qua khong chinh xac:
+   -> Tang NUM_ITERATIONS trong benchmark.c
+   -> Chay nhieu lan va lay trung binh
+
+

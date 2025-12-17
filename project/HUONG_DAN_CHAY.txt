@@ -1,0 +1,105 @@
+==========================================
+HUONG DAN CHAY PROJECT SUMARRAY & MAXVALUE
+==========================================
+
+CAU TRUC PROJECT:
+-----------------
+- main.c: File chinh chua ham main()
+- utils.h: Header file chua khai bao cac ham
+- utils1.c: Ham sumArray1 (for loop)
+- utils2.c: Ham sumArray2 (while loop)
+- utils3.c: Ham sumArray3 (recursion)
+- utils_standard.c: Ham maxValue() chuan (de xuat)
+
+CACH 1: Su dung file build.bat (De nhat - KHUYEN NGHI)
+------------------------------------------------------
+  1. Double-click vao file build.bat
+  2. Hoac chay trong Command Prompt/PowerShell:
+     build.bat
+  
+  File build.bat se tu dong:
+  - Bien dich tat ca cac file .c
+  - Tao file sumarray.exe
+  - Tu dong chay chuong trinh
+
+CACH 2: Bien dich thu cong
+------------------------------------------------------
+  Mo Command Prompt hoac PowerShell trong thu muc project, sau do chay:
+
+  gcc -Wall -Wextra -std=c99 main.c utils1.c utils2.c utils3.c utils_standard.c -o sumarray.exe
+
+  Sau do chay:
+  sumarray.exe
+
+  HOAC chay mot dong:
+  gcc -Wall -Wextra -std=c99 main.c utils1.c utils2.c utils3.c utils_standard.c -o sumarray.exe && sumarray.exe
+
+CACH 3: Su dung Makefile (Neu co make)
+------------------------------------------------------
+  make
+  ./sumarray.exe
+
+  De xoa file bien dich:
+  make clean
+
+YEU CAU HE THONG:
+------------------------------------------------------
+- Can co GCC compiler (MinGW) da cai dat
+- Neu chua co, tai tai: https://www.mingw-w64.org/
+- Hoac cai dat thong qua MSYS2: https://www.msys2.org/
+
+KET QUA MONG DOI:
+------------------------------------------------------
+Chuong trinh se hien thi:
+
+=== TEST CAC HAM sumArray ===
+Mang: 1 2 3 4 5 6 7 8 9 10 
+
+Ket qua sumArray1 (for loop): 55
+Ket qua sumArray2 (while loop): 55
+Ket qua sumArray3 (recursion): 55
+
+=== TEST HAM maxValue (CHUAN) ===
+Gia tri lon nhat trong mang: 10
+
+Mang 2: 10 5 8 3 12 7 15 2 
+Gia tri lon nhat: 15
+
+Mang 3 (so am): -5 -2 -10 -1 -8 
+Gia tri lon nhat: -1
+
+CAC FILE BO SUNG (TUY CHON):
+------------------------------------------------------
+- max_utils1.c, max_utils2.c, max_utils3.c, max_utils4.c: 
+  Cac phien ban khac nhau cua ham maxValue (de so sanh)
+- max_utils.h: Header cho cac ham maxValue phien ban
+- test_max.c: File test rieng cho cac ham maxValue
+- SO_SANH_MAXVALUE.md: Tai lieu so sanh chi tiet cac ham maxValue
+
+De bien dich va chay test_max.c:
+  gcc -Wall -Wextra -std=c99 test_max.c max_utils1.c max_utils2.c max_utils3.c max_utils4.c -o test_max.exe
+  test_max.exe
+
+GIAI QUYET VAN DE:
+------------------------------------------------------
+1. Loi "gcc: command not found":
+   -> Chua cai dat GCC hoac chua them vao PATH
+   -> Kiem tra: gcc --version
+
+2. Loi "No such file or directory":
+   -> Kiem tra dang o dung thu muc project
+   -> Dung lenh: cd "P:\RIKKEI\Ứng dụng AI\SS7\project"
+
+3. Loi bien dich:
+   -> Kiem tra tat ca file .c va .h co trong thu muc
+   -> Chay lai lenh bien dich voi day du ten file
+
+4. Chuong trinh khong chay:
+   -> Kiem tra file .exe da duoc tao chua
+   -> Chay truc tiep: ./sumarray.exe
+
+LIEN HE & HO TRO:
+------------------------------------------------------
+Neu gap van de, kiem tra:
+- File README.md: Thong tin tong quan ve project
+- File SO_SANH_MAXVALUE.md: So sanh chi tiet cac ham maxValue
